@@ -11,7 +11,7 @@ run_worker_first = ["/api/*", "/rss.xml", "/healthz", "/uploads/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "ajax-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "01a62c81-21f0-4263-8c65-ecbd3e11f1aa"
 
 [vars]
 # Optional: set your email here (or via `npx wrangler secret put AJAX_ADMIN_EMAIL`)
