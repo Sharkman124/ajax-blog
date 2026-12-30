@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ajax-blog
+    runtime: docker
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AJAX_DATA_DIR
+        value: /app/data
+      - key: AJAX_ADMIN_EMAIL
+        sync: false
+    disk:
+      name: ajax-data
+      mountPath: /app/data
+      sizeGB: 1

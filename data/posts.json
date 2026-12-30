@@ -1,0 +1,132 @@
+[
+  {
+    "id": "post-slow-software",
+    "slug": "on-writing-and-quiet-software",
+    "title": "On Writing, Morning Light, and Quiet Software",
+    "subtitle": "Why the best tools for thought behave less like a cockpit and more like a sunlit table.",
+    "excerpt": "Most tools compete for attention before a single sentence is written. A case for building digital spaces that step back and let ideas hold the room.",
+    "category": "Essays",
+    "tags": [
+      "Essays",
+      "Craft",
+      "Writing"
+    ],
+    "author": "Editorial Desk",
+    "coverImage": "/images/hero-studio.jpg",
+    "coverCaption": "A quiet desk needs very little: light, paper, and a place to begin.",
+    "content": "There is a particular silence that belongs to the hour before notifications begin to arrive. The desk holds only what is needed: a notebook turned flat, a cup cooling slightly beside it, a strip of daylight moving steadily across the grain.\n\nSoftware rarely respects that silence. Too many writing environments greet you with toolbars stacked like scaffolding, streaks nudging you to keep going, and assistant buttons hovering beside every half-formed clause.\n\n## Designing for unhurried reading\n\nWhen we set out to shape Ajax, the guiding question was simple: *what can we remove so that the words feel closer?* Good editorial design is mostly an exercise in subtraction.\n\n> A page should invite the eye to settle, not ask it to scan for what is blinking next.\n\nThree small decisions make an outsized difference on the screen:\n\n1. **A generous measure.** Lines kept between 60 and 70 characters let the eye travel back to the left margin without losing its place.\n2. **Honest contrast.** Warm paper tones and deep ink reduce glare during longer reading sessions, while a restrained dark surface works comfortably late at night.\n3. **Clear hierarchy.** Titles carry weight and rhythm; metadata stays quiet and factual.\n\n## Publishing without ceremony\n\nThe hardest part of running a personal publication is rarely the first essay—it is the friction around the twelfth. If posting a new piece requires editing configuration files, pushing a branch, or waiting through a long build, smaller ideas quietly go unpublished.\n\nThat is why the writer studio lives directly inside this site. Write in plain Markdown, preview it live, drop in a photograph, and press **Publish**. Whether a piece takes two hours or two paragraphs, it has a permanent home.\n\n```markdown\n# Start with one honest sentence\n\nYou can always tighten the structure after the idea is on the page.\n```\n\nTake a look around, read what catches your eye, and when you are ready, open **Write** to replace or add your own stories. Ajax is yours to fill.",
+    "status": "published",
+    "featured": true,
+    "likes": 42,
+    "readTime": 3,
+    "createdAt": "2026-12-27T08:30:00.000Z",
+    "updatedAt": "2026-12-27T08:30:00.000Z",
+    "publishedAt": "2026-12-27T08:30:00.000Z",
+    "comments": [
+      {
+        "id": "cmt-1",
+        "author": "Nadia H.",
+        "body": "The warm paper palette and calm line width make this genuinely pleasant to read on both laptop and phone.",
+        "createdAt": "2026-12-28T06:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "post-desert-geometry",
+    "slug": "geometry-of-open-horizons",
+    "title": "The Geometry of Open Horizons",
+    "subtitle": "Field notes on wind-carved ridgelines, restraint in composition, and learning to leave empty space.",
+    "excerpt": "Standing on a dune ridge at dusk reminds you how much visual drama comes from just two elements: shadow and line.",
+    "category": "Travel",
+    "tags": [
+      "Travel",
+      "Photography",
+      "Design"
+    ],
+    "author": "Editorial Desk",
+    "coverImage": "/images/desert-light.jpg",
+    "coverCaption": "Late afternoon shadows turn subtle ripples into crisp architectural lines.",
+    "content": "Out in open desert country, the landscape strips photography down to grammar. Without buildings, signs, or crowded skylines, every frame depends on the slope of a ridge and the angle of the sun.\n\nDuring the middle of the day the sand flattens into pale glare. Wait an hour before sunset, however, and every small crest casts a sharp edge separating warm ochre from cool shadow.\n\n## Lessons from negative space\n\nBeginners—in photography, layout, and prose alike—often treat empty space as an apology. We fill the corners because stillness feels risky.\n\n- **Trust the horizon.** Place it intentionally low when the sky tells the story, or high when the foreground holds texture.\n- **Watch one edge at a time.** A single crisp contour guides the viewer better than five competing details.\n- **Wait for the shift.** Good light rarely lasts more than twenty minutes; neither does a clear opening paragraph.\n\n> Restraint is not the absence of effort. It is deciding which single thing matters most and protecting it.\n\nThe next time a page, a photograph, or a draft feels restless, try cutting half of the surface detail and notice what finally becomes legible.",
+    "status": "published",
+    "featured": false,
+    "likes": 28,
+    "readTime": 2,
+    "createdAt": "2026-12-22T15:10:00.000Z",
+    "updatedAt": "2026-12-22T15:10:00.000Z",
+    "publishedAt": "2026-12-22T15:10:00.000Z",
+    "comments": []
+  },
+  {
+    "id": "post-print-revival",
+    "slug": "what-independent-journals-teach-the-web",
+    "title": "What Independent Print Journals Still Teach the Web",
+    "subtitle": "Finite editions, tactile pacing, and the quiet pleasure of finishing something.",
+    "excerpt": "Small-run print magazines have survived every prediction of their demise by offering something infinite feeds cannot: a clear ending.",
+    "category": "Culture",
+    "tags": [
+      "Culture",
+      "Design",
+      "Essays"
+    ],
+    "author": "Editorial Desk",
+    "coverImage": "/images/print-journals.jpg",
+    "coverCaption": "A finished issue carries a beginning, a middle, and a satisfying last page.",
+    "content": "Pick up a well-made quarterly journal and notice what happens in the first ten seconds. You feel the weight of the cover stock. You glance at a contents page that fits on a single spread. Most importantly, you know how long the journey is.\n\nThe web gave every writer a printing press, which remains one of the great gifts of modern life. Along the way, though, we quietly traded *editions* for *streams*.\n\n## The value of a clear finish line\n\nWhen readers land on an article inside an endless feed, part of their attention is already bracing for the next scroll. When an article sits cleanly on its own page—surrounded by quiet margins and ending with a single gentle link to the next piece—people actually read to the final paragraph.\n\n### Three habits borrowed from print\n\n- **Write titles that inform, not shout.** Readers remember clarity far longer than urgency.\n- **Pair imagery thoughtfully.** One considered photograph sets a mood more effectively than six decorative thumbnails.\n- **Archive with care.** Good essays age slowly. Organizing them by honest topic makes a blog richer every year.\n\nPublishing digitally does not mean discarding the craft of print; it means combining permanence with speed.",
+    "status": "published",
+    "featured": false,
+    "likes": 35,
+    "readTime": 2,
+    "createdAt": "2026-12-16T10:00:00.000Z",
+    "updatedAt": "2026-12-16T10:00:00.000Z",
+    "publishedAt": "2026-12-16T10:00:00.000Z",
+    "comments": []
+  },
+  {
+    "id": "post-coastal-notes",
+    "slug": "notes-from-a-foggy-coastline",
+    "title": "Notes from a Foggy Coastline",
+    "subtitle": "On working through ambiguity when the far shore stays out of view.",
+    "excerpt": "When the fog sits low over the water, you stop looking at the horizon and start paying attention to the stones directly in front of you.",
+    "category": "Reflections",
+    "tags": [
+      "Reflections",
+      "Writing"
+    ],
+    "author": "Editorial Desk",
+    "coverImage": "/images/coastal-morning.jpg",
+    "coverCaption": "First light softening the boundary between stone, tide, and fog.",
+    "content": "Early morning mist changes the scale of a place. On clear days, the sea stretches all the way to a crisp blue line that lets you measure distance effortlessly. In fog, the world shrinks to the wet stones at your boots and the low rhythm of water moving between them.\n\nCreative projects spend more time in that second weather than we usually admit.\n\n## Walking without the full map\n\nWhenever you start something new—a blog, a book, a piece of software—it is tempting to wait until the distant edge sharpens before taking the first step. Yet clarity rarely precedes motion.\n\nPublish the small observation. Sketch the rough outline. Keep the notes that sound slightly unfinished.\n\n1. Notice what holds your curiosity for more than a week.\n2. Write about it as plainly as you would explain it to a friend over coffee.\n3. Return six months later and follow the thread that still pulls.\n\nThe horizon always clears eventually. Until it does, the stones directly ahead are enough to walk on.",
+    "status": "published",
+    "featured": false,
+    "likes": 19,
+    "readTime": 2,
+    "createdAt": "2026-12-09T07:45:00.000Z",
+    "updatedAt": "2026-12-09T07:45:00.000Z",
+    "publishedAt": "2026-12-09T07:45:00.000Z",
+    "comments": []
+  },
+  {
+    "id": "post-draft-reading-list",
+    "slug": "winter-reading-list-draft",
+    "title": "Winter Reading List: Books Worth Revisiting",
+    "subtitle": "A working draft of favorite essays, monographs, and field notebooks.",
+    "excerpt": "Collecting notes on five books that stayed open on my nightstand all season.",
+    "category": "Culture",
+    "tags": [
+      "Culture",
+      "Books"
+    ],
+    "author": "Editorial Desk",
+    "coverImage": "/images/print-journals.jpg",
+    "coverCaption": "Draft note — swap cover or add book notes before publishing.",
+    "content": "This is a sample **draft** post — only visible to you inside the Writer Studio until you click **Publish**.\n\n- Book one: add your reflection here\n- Book two: a quote worth keeping\n- Book three: why it stayed with you\n\nFeel free to edit, publish, or delete this draft whenever you like.",
+    "status": "draft",
+    "featured": false,
+    "likes": 0,
+    "readTime": 1,
+    "createdAt": "2026-12-29T09:00:00.000Z",
+    "updatedAt": "2026-12-29T09:00:00.000Z",
+    "publishedAt": null,
+    "comments": []
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "ajax-blog",
+  "version": "1.0.0",
+  "description": "Ajax — an independent editorial blogging platform with a built-in Markdown writer studio and zero runtime dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

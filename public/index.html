@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajax — Essays, Notes &amp; Independent Voices</title>
+  <meta name="description" content="Ajax is an open blogging platform where anyone can join for free, publish essays in Markdown, and share stories with readers around the world." />
+  <meta property="og:title" content="Ajax" />
+  <meta property="og:description" content="An open publication for essays, field notes, and independent voices." />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" type="application/rss+xml" title="Ajax RSS Feed" href="/rss.xml" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A1918'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23FAF8F5'%3EA%3C/text%3E%3Ccircle cx='23.5' cy='22' r='2' fill='%23C2412D'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <header class="masthead" id="masthead">
+    <div class="container masthead-inner">
+      <a href="#home" class="brand" id="brand-link" aria-label="Ajax home">
+        <span class="brand-wordmark" id="brand-wordmark">Ajax</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link" data-nav="home" id="nav-stories">Stories</a>
+        <a href="#writers" class="nav-link" data-nav="writers" id="nav-writers">Writers</a>
+        <a href="#saved" class="nav-link" data-nav="saved" id="nav-saved">Saved <span id="saved-count" class="nav-count" hidden>0</span></a>
+        <a href="#about" class="nav-link" data-nav="about" id="nav-about">About</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="Search articles" title="Search ( / )">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2.5" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+            <line x1="4.9" y1="4.9" x2="6.3" y2="6.3"></line>
+            <line x1="17.7" y1="17.7" x2="19.1" y2="19.1"></line>
+            <line x1="2.5" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+            <line x1="4.9" y1="19.1" x2="6.3" y2="17.7"></line>
+            <line x1="17.7" y1="6.3" x2="19.1" y2="4.9"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+
+        <div id="account-actions" class="account-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="nav-signin-btn">Sign in</button>
+          <button type="button" class="btn btn-primary btn-sm" id="nav-join-btn">Join free</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <noscript>
+      <div class="container" style="padding: 4rem 0;">
+        <h1>Ajax</h1>
+        <p>Please enable JavaScript to read and publish stories on Ajax.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-footer">
+          <span class="brand-wordmark" id="footer-wordmark">Ajax</span><span class="brand-dot" aria-hidden="true">.</span>
+        </a>
+        <p class="footer-note" id="footer-note">Written and published by independent voices on Ajax.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Stories</a>
+        <a href="#writers">Writers</a>
+        <a href="#saved">Saved</a>
+        <a href="#about">About</a>
+        <a href="#studio">Write</a>
+        <a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span id="footer-copyright">&copy; 2026 Ajax</span>
+      <span class="footer-mode" id="footer-mode"></span>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="modal search-modal-box" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+        </svg>
+        <h2 id="search-modal-title" class="sr-only">Search articles</h2>
+        <input type="search" id="search-input" placeholder="Search essays, authors, or topics..." autocomplete="off" />
+        <button type="button" class="kbd-btn" id="close-search-btn" aria-label="Close search">ESC</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Sign In / Join Free Modal -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="auth-modal-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" id="auth-tab-login" data-auth-mode="login" role="tab">Sign in</button>
+        <button type="button" class="auth-tab" id="auth-tab-register" data-auth-mode="register" role="tab">Join free</button>
+      </div>
+      <h2 id="auth-modal-title" class="modal-title">Welcome back</h2>
+      <p id="auth-modal-copy" class="modal-copy">Sign in to write, edit, and publish your stories on Ajax.</p>
+
+      <form id="auth-form" class="auth-form">
+        <div id="register-fields" class="auth-extra-fields" hidden>
+          <div class="field-group">
+            <label for="auth-name-input" class="field-label">Display name</label>
+            <input type="text" id="auth-name-input" class="input" placeholder="Maya Lin" maxlength="60" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="auth-username-input" class="field-label">Username</label>
+            <input type="text" id="auth-username-input" class="input" placeholder="mayalin" maxlength="24" autocomplete="username" />
+            <span class="field-hint">Letters, numbers, dashes, or underscores (3–24 chars).</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="auth-email-input" class="field-label" id="auth-email-label">Email or username</label>
+          <input type="text" id="auth-email-input" class="input" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="field-group">
+          <label for="auth-password-input" class="field-label">Password</label>
+          <input type="password" id="auth-password-input" class="input" placeholder="At least 8 characters" required autocomplete="current-password" />
+        </div>
+
+        <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="auth-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="auth-submit-btn">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal modal-compact" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title" class="modal-title">Are you sure?</h2>
+      <p id="confirm-message" class="modal-copy">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/markdown.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
