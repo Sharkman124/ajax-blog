@@ -1,31 +1,35 @@
 /* ==========================================================================
    Ajax Editorial Design System
-   Warm paper ground, crisp ink typography, restrained vermilion accent.
+   Obsidian surfaces, soft mineral ink, and deep forest-green accents.
    ========================================================================== */
 
 :root {
-  /* Light palette (warm archival paper) */
-  --bg: hsl(36 33% 97%);
-  --bg-elevated: hsl(36 38% 99%);
-  --bg-subtle: hsl(36 22% 93%);
-  --bg-tint: hsl(34 18% 89%);
+  /* Light palette (sage-stone parchment + obsidian ink + forest green) */
+  --bg: hsl(138 14% 96%);
+  --bg-elevated: hsl(138 18% 99%);
+  --bg-subtle: hsl(140 12% 91%);
+  --bg-tint: hsl(140 11% 86%);
 
-  --ink: hsl(24 8% 11%);
-  --ink-secondary: hsl(28 6% 32%);
-  --ink-muted: hsl(30 5% 46%);
-  --border: hsl(34 16% 86%);
-  --border-strong: hsl(32 14% 76%);
+  --ink: hsl(150 14% 9%);
+  --ink-secondary: hsl(148 9% 28%);
+  --ink-muted: hsl(145 7% 43%);
+  --border: hsl(142 12% 84%);
+  --border-strong: hsl(144 12% 72%);
 
-  --accent: hsl(8 64% 46%);
-  --accent-hover: hsl(8 68% 39%);
-  --accent-soft: hsl(8 64% 46% / 0.09);
+  --accent: hsl(152 52% 24%);
+  --accent-hover: hsl(152 56% 18%);
+  --accent-fill: hsl(152 50% 21%);
+  --accent-fill-hover: hsl(152 54% 27%);
+  --accent-fill-border: hsl(152 50% 18% / 0.32);
+  --accent-fill-ink: hsl(130 28% 96%);
+  --accent-soft: hsl(152 46% 24% / 0.11);
 
-  --danger: hsl(2 66% 45%);
-  --danger-hover: hsl(2 70% 38%);
-  --success: hsl(148 44% 34%);
-  --success-soft: hsl(148 44% 34% / 0.11);
-  --warning: hsl(34 78% 38%);
-  --warning-soft: hsl(34 78% 42% / 0.12);
+  --danger: hsl(2 62% 45%);
+  --danger-hover: hsl(2 66% 38%);
+  --success: hsl(150 50% 28%);
+  --success-soft: hsl(150 50% 28% / 0.12);
+  --warning: hsl(36 74% 36%);
+  --warning-soft: hsl(36 74% 40% / 0.12);
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -42,35 +46,40 @@
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-sm: 0 1px 2px rgba(20, 16, 12, 0.05);
-  --shadow-lg: 0 22px 54px -18px rgba(20, 16, 12, 0.18), 0 0 0 1px var(--border);
+  --shadow-sm: 0 1px 2px rgba(8, 16, 12, 0.06);
+  --shadow-lg: 0 22px 54px -18px rgba(8, 16, 12, 0.18), 0 0 0 1px var(--border);
 }
 
 [data-theme="dark"] {
-  --bg: hsl(28 8% 8%);
-  --bg-elevated: hsl(28 7% 12%);
-  --bg-subtle: hsl(28 7% 15%);
-  --bg-tint: hsl(28 6% 20%);
+  /* Default obsidian & dark forest-green palette */
+  --bg: hsl(150 11% 5.5%);
+  --bg-elevated: hsl(150 10% 9.5%);
+  --bg-subtle: hsl(150 10% 13%);
+  --bg-tint: hsl(150 11% 17%);
 
-  --ink: hsl(38 22% 93%);
-  --ink-secondary: hsl(36 10% 74%);
-  --ink-muted: hsl(34 6% 56%);
-  --border: hsl(28 7% 20%);
-  --border-strong: hsl(28 7% 29%);
+  --ink: hsl(132 16% 91%);
+  --ink-secondary: hsl(140 9% 70%);
+  --ink-muted: hsl(145 7% 52%);
+  --border: hsl(150 10% 18%);
+  --border-strong: hsl(150 11% 27%);
 
-  --accent: hsl(10 72% 60%);
-  --accent-hover: hsl(10 76% 68%);
-  --accent-soft: hsl(10 72% 60% / 0.14);
+  --accent: hsl(148 42% 44%);
+  --accent-hover: hsl(148 46% 54%);
+  --accent-fill: hsl(152 46% 22%);
+  --accent-fill-hover: hsl(152 48% 28%);
+  --accent-fill-border: hsl(148 42% 36% / 0.52);
+  --accent-fill-ink: hsl(130 28% 95%);
+  --accent-soft: hsl(150 48% 30% / 0.22);
 
-  --danger: hsl(4 72% 60%);
-  --danger-hover: hsl(4 76% 67%);
-  --success: hsl(148 48% 54%);
-  --success-soft: hsl(148 48% 54% / 0.14);
-  --warning: hsl(38 78% 60%);
-  --warning-soft: hsl(38 78% 60% / 0.14);
+  --danger: hsl(4 66% 58%);
+  --danger-hover: hsl(4 70% 65%);
+  --success: hsl(148 48% 48%);
+  --success-soft: hsl(148 48% 42% / 0.18);
+  --warning: hsl(40 72% 58%);
+  --warning-soft: hsl(40 72% 54% / 0.15);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 26px 64px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 28px 66px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border);
 }
 
 /* Reset */
@@ -95,6 +104,11 @@ body {
   font-size: 16px;
   line-height: 1.6;
   transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(ellipse 85% 38% at 50% 0%, hsl(152 38% 12% / 0.48), transparent 72%);
+  background-repeat: no-repeat;
 }
 
 img {
@@ -218,7 +232,7 @@ button, input, textarea, select {
   right: 0;
   bottom: -1px;
   height: 1.5px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .nav-count {
@@ -275,22 +289,27 @@ button, input, textarea, select {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill-border);
+  color: var(--accent-fill-ink);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .btn-accent {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-fill);
+  border-color: var(--accent-fill-border);
+  color: var(--accent-fill-ink);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background: var(--accent-hover);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .btn-secondary {
@@ -559,8 +578,9 @@ button, input, textarea, select {
 }
 
 .topic-pill.is-active {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill-border);
+  color: var(--accent-fill-ink);
 }
 
 .sort-select {
@@ -837,8 +857,9 @@ button, input, textarea, select {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill-border);
+  color: var(--accent-fill-ink);
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
@@ -1101,8 +1122,8 @@ button, input, textarea, select {
 }
 
 .tag-chip:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  color: var(--accent-fill-ink);
 }
 
 /* Author Bio Box */
@@ -2182,8 +2203,9 @@ button, input, textarea, select {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill-border);
+  color: var(--accent-fill-ink);
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.78rem;
@@ -2315,8 +2337,9 @@ button, input, textarea, select {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-fill);
+  border: 1px solid var(--accent-fill-border);
+  color: var(--accent-fill-ink);
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 2rem;

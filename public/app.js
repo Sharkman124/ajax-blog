@@ -3,7 +3,7 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    theme: 'ajax_theme',
+    theme: 'ajax_theme_v2',
     bookmarks: 'ajax_bookmarks',
     likes: 'ajax_likes',
     fallbackPosts: 'ajax_local_posts',
@@ -142,7 +142,7 @@
      -------------------------------------------------------------------------- */
   function initTheme() {
     const stored = localStorage.getItem(STORAGE_KEYS.theme);
-    const preferred = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const preferred = stored || 'dark';
     document.documentElement.setAttribute('data-theme', preferred);
   }
 
