@@ -1099,12 +1099,12 @@
       state.studioPosts.find((p) => p.slug === slug) ||
       null;
 
-    if (!post && state.serverMode) {
+    if (state.serverMode) {
       try {
         const res = await apiFetch(`/api/posts/${encodeURIComponent(slug)}`);
-        post = res.post;
+        if (res && res.post) post = res.post;
       } catch {
-        post = null;
+        // Keep cached post if available
       }
     }
 
