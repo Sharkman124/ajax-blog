@@ -1,11 +1,15 @@
 {
   "name": "ajax-blog",
-  "version": "1.0.0",
-  "description": "Ajax — an independent editorial blogging platform with a built-in Markdown writer studio and zero runtime dependencies.",
+  "version": "2.0.0",
+  "description": "Ajax — an open multi-user blogging platform running free on Cloudflare Workers + D1 (or standalone Node.js).",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "cf:dev": "npx wrangler dev",
+    "cf:db:init:local": "npx wrangler d1 execute ajax-db --local --file=./schema.sql && npx wrangler d1 execute ajax-db --local --file=./seed.sql",
+    "cf:db:init:remote": "npx wrangler d1 execute ajax-db --remote --file=./schema.sql && npx wrangler d1 execute ajax-db --remote --file=./seed.sql",
+    "cf:deploy": "npx wrangler deploy"
   },
   "engines": {
     "node": ">=18.0.0"

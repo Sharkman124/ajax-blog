@@ -1,0 +1,19 @@
+name = "ajax-blog"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/rss.xml", "/healthz", "/uploads/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ajax-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# Optional: set your email here (or via `npx wrangler secret put AJAX_ADMIN_EMAIL`)
+# so your account is always granted Admin rights even if someone else signs up first.
+# AJAX_ADMIN_EMAIL = "you@example.com"

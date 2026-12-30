@@ -1,57 +1,63 @@
 # Ajax — Open Multi-User Blogging Platform
 
-**Ajax** is an editorial blogging website where **anyone can join for free**, claim a personal author page, and publish stories in Markdown — with zero external runtime dependencies (Node.js 18+ built-ins only).
+**Ajax** is an editorial blogging website where **anyone can join for free**, claim a personal author page, and publish stories in Markdown — built with **zero runtime dependencies**.
+
+It runs in **two modes**:
+1. **Cloudflare Workers + D1 (\$0/month forever, recommended)** — always-on global edge hosting, no credit card required, 100k requests/day, 5 GB SQLite D1 database, free HTTPS `*.workers.dev` URL, and automatic 7-day Time Travel backups.
+2. **Standalone Node.js server (`server.js`)** — great for local editing or Docker/VPS hosting.
+
+## Free Deployment on Cloudflare Workers + D1 (No Credit Card)
+
+1. Sign up for a free account at [dash.cloudflare.com](https://dash.cloudflare.com) (no card needed).
+2. Create a D1 database and deploy from your terminal (or let Antigravity do it with a scoped Cloudflare API token):
+   ```bash
+   cd ajax-blog
+   npx wrangler login
+   npx wrangler d1 create ajax-db
+   # Paste the returned database_id into wrangler.toml
+   npm run cf:db:init:remote
+   npm run cf:deploy
+   ```
+3. Optional: lock Admin ownership to your email:
+   ```bash
+   npx wrangler secret put AJAX_ADMIN_EMAIL
+   ```
+4. Open your live `https://ajax-blog.<your-subdomain>.workers.dev` URL and click **Join free** to create your **Admin** account!
 
 ## Features
 
-- **Free Open Sign-Up & Accounts**:
-  - Anyone can click **Join free** to create an account (name, `@username`, email, password).
-  - Passwords are salted & hashed with Node's `crypto.scryptSync` + constant-time verification.
-  - Sessions use SHA-256-hashed opaque tokens stored in `HttpOnly`, `SameSite=Lax` (and `Secure` over HTTPS) cookies.
-  - The **first account registered** (or any account matching `AJAX_ADMIN_EMAIL`) becomes **Admin**, able to edit global site settings, feature posts on the homepage, moderate any comment/post, and export/import JSON backups.
-  - Every other member can write, save drafts, upload cover images, edit/delete **their own** posts, manage their writer bio, and moderate comments on their own posts.
-- **Public Writers Directory & Author Profiles**: browse all writers at `#writers` and view each author's bio and stories at `#author/<username>`.
-- **Editorial Reader Experience**: featured story, topic filters, sorting (Newest, Most liked, Quick reads), live search (`/` or `Ctrl/Cmd+K`), bookmarks, likes, comments, light/dark themes, and RSS 2.0 feed at `/rss.xml`.
-- **Production Hardening**: basic per-IP rate limiting on signup/login/comments/uploads, security response headers, `/healthz` check, atomic JSON writes, and `.gitignore` protecting user data and sessions.
+- **Free Open Sign-Up & Accounts**: salted PBKDF2-SHA-256 (100k iterations, Web Crypto native on Workers; `scrypt` on Node.js) + SHA-256 hashed session tokens in `HttpOnly`, `SameSite=Lax`, `Secure` cookies.
+- **Roles & Ownership**:
+  - **Admin** (first account registered, or matching `AJAX_ADMIN_EMAIL`): site settings, feature essays on homepage, full moderation, JSON export/import backups.
+  - **Member** (free signup for anyone): write/draft/publish/edit/delete **their own** posts, upload cover images (up to 1.5 MB on D1 free tier, or paste any image URL), customize writer bio, moderate comments on their posts.
+- **Public Writers Directory & Author Pages**: `#writers` and `#author/<username>`.
+- **Reader Experience**: warm paper light mode & dark mode, `Newsreader` editorial typography, live search (`/` or `Ctrl/Cmd+K`), topic filters & sorting, bookmarks, likes, reader comments, reading progress indicator, and RSS 2.0 feed at `/rss.xml`.
+- **Security**: prepared D1 SQL statements everywhere, XSS-escaped Markdown renderer, rate limiting (D1-backed on Workers), security response headers, and `.gitignore` protecting runtime secrets/data.
 
-## Run Locally
+## Project Structure
 
+```text
+ajax-blog/
+├── src/worker.js        # Cloudflare Worker API + D1 backend (zero deps)
+├── schema.sql           # D1 SQLite schema (users, sessions, posts, comments, uploads, etc.)
+├── seed.sql             # Idempotent starter essays & settings
+├── wrangler.toml        # Cloudflare Workers + Static Assets + D1 config
+├── server.js            # Standalone Node.js server alternative
+├── public/              # Frontend SPA (index.html, styles.css, markdown.js, app.js, images/)
+├── Dockerfile           # Optional Docker container
+├── render.yaml          # Optional Render config
+└── railway.json         # Optional Railway config
+```
+
+## Local Development
+
+**Test the Cloudflare Worker + local D1 database:**
 ```bash
-cd ajax
+npm run cf:db:init:local
+npm run cf:dev
+```
+
+**Or run the standalone Node.js server:**
+```bash
 npm start
 ```
-
-Open `http://localhost:3000`. Click **Join free** to create the first (admin) account.
-
-## Going Public (Deployment Guide)
-
-Because Ajax stores posts, user accounts, sessions, and uploaded images on disk under `AJAX_DATA_DIR`, deploy it to a host with a **persistent disk/volume**:
-
-### Option A — Render (uses `render.yaml`)
-1. Push the `ajax/` folder to a GitHub repository.
-2. In Render, click **New → Blueprint** and select that repository.
-3. Set `AJAX_ADMIN_EMAIL` (optional — your email so you always get admin rights).
-4. Deploy. Render attaches a persistent disk at `/app/data`, configures HTTPS automatically, and gives you a public URL (`https://ajax-blog.onrender.com`, or connect your custom domain).
-
-### Option B — Railway (uses `railway.json`)
-1. Push `ajax/` to GitHub and create a new Railway project from the repo.
-2. Add a **Volume** mounted at `/app/data`.
-3. Set env var `AJAX_DATA_DIR=/app/data` (and optionally `AJAX_ADMIN_EMAIL`).
-4. Generate a public domain in Railway's **Networking** settings.
-
-### Option C — Any VPS with Docker
-```bash
-docker build -t ajax-blog .
-docker run -d --name ajax \
-  -p 3000:3000 \
-  -v ajax_data:/app/data \
-  -e AJAX_ADMIN_EMAIL="you@example.com" \
-  --restart unless-stopped \
-  ajax-blog
-```
-Put Caddy or Nginx in front of port `3000` for automatic free HTTPS.
-
-### Post-Launch Checklist
-1. Open your live public URL and click **Join free** immediately to claim the **first (Admin) account**.
-2. Go to **Writer Studio → Site Settings** to customize the tagline, About page, and footer note.
-3. Use **Export JSON backup** periodically to keep a copy of all posts.
